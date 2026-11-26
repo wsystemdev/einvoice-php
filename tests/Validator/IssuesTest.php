@@ -31,4 +31,13 @@ final class IssuesTest extends TestCase
         $this->assertStringContainsString('information', $x['profile_note']);
         $this->assertSame('error', Issues::xrechnungExtLevel(['rule_id' => 'CII-SR-452', 'severity' => 'warning', 'ruleset' => 'EN16931'], 'cii')['severity']);
     }
+
+    public function testCiiSr465And466FixHint(): void
+    {
+        $hint = 'In XRechnung, use either a person name or a department in the contact, not both.';
+        foreach (['CII-SR-465', 'CII-SR-466'] as $rid) {
+            $e = Issues::entry($rid, 'fatal', 'EN16931', '['.$rid.'] - Only one BT-41 element is allowed on an invoice.', null);
+            $this->assertSame($hint, $e['fix']);
+        }
+    }
 }

@@ -39,6 +39,8 @@ final class Issues
         'BR-DE-15' => 'XRechnung needs a Buyer reference (Leitweg-ID for German public buyers).',
         'BR-DE-16' => 'XRechnung needs the seller VAT ID, tax number or tax representative.',
         'PEPPOL-EN16931-R020' => 'Add the seller electronic address (EndpointID with schemeID).',
+        'CII-SR-465' => 'In XRechnung, use either a person name or a department in the contact, not both.',
+        'CII-SR-466' => 'In XRechnung, use either a person name or a department in the contact, not both.',
     ];
 
     /** (location substring, BT, party label); first match wins */
