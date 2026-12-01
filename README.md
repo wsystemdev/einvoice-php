@@ -2,21 +2,14 @@
 
 Create and check XRechnung 3.0 (UBL and CII), EN 16931 UBL/CII and ZUGFeRD / Factur-X PDF/A-3 invoices inside your own PHP application. No API key, no network.
 
-> **Status: pre-release, under active development.** The API may change before v1.0. Packagist registration is pending; until then install from the GitHub repository (see below).
+> **Status: stable (1.0).** Semantic versioning from 1.0.0 on; see CHANGELOG.md.
 
 ## Install
 
-PHP 8.1 or newer. Once the package is on Packagist:
+PHP 8.1 or newer:
 
 ```bash
-composer require wsystem/einvoice
-```
-
-Until then:
-
-```bash
-composer config repositories.wsystem-einvoice vcs https://github.com/wsystemdev/einvoice-php
-composer require wsystem/einvoice:dev-main
+composer require wsystem/einvoice:^1.0
 ```
 
 ```php

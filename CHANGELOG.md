@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.0.0 (2026-12-01)
+
+First stable release of `wsystem/einvoice` on Packagist. Install with `composer require wsystem/einvoice:^1.0`.
 
 ### Validator
 
