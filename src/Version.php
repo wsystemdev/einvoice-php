@@ -7,5 +7,5 @@ namespace WSystem\EInvoice;
 /** Package version reported by `wsystem-einvoice --version`. Bump this in the same commit as a release tag. */
 final class Version
 {
-    public const VERSION = '1.0.0';
+    public const VERSION = '1.0.1';
 }

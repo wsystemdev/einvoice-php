@@ -1,12 +1,25 @@
 # Changelog
 
+## 1.0.1 (2026-12-01)
+
+### Fixed
+
+- PDF formats (`zugferd`, `factur-x`, `zugferd-xrechnung`) no longer fail with "FPDF error: Could not include font definition file" when `ext-gd` is missing. Without `ext-gd`, Composer installs `setasign/fpdf` 1.8.2 (1.8.3 and newer require `ext-gd`); the bundled JSON font definitions are now loaded by the SDK itself, so every fpdf version from 1.8.2 to 1.9 works. `ext-gd` stays optional.
+- CI: new jobs for `composer update --prefer-lowest` (fpdf 1.8.2) and for a stock `php:8.4-cli` image without `ext-gd` (install from Packagist-style path repository, create every PDF format, validate).
+
+### Documentation
+
+- README: CLI examples use the sample shipped in the package (`vendor/wsystem/einvoice/examples/invoice.json`); the PHP snippet starts with `require 'vendor/autoload.php';`; `ext-gd` is documented as optional; the `remote` engine reports `conformance: "pre-check"` when the remote service did not run the EN 16931 rules (as the code does).
+- `extra.branch-alias.dev-main` is now `1.0.x-dev`.
+- 1.0.0 notes: the matching W System engine version is 0.3.156.4 (the live API version).
+
 ## 1.0.0 (2026-12-01)
 
 First stable release of `wsystem/einvoice` on Packagist. Install with `composer require wsystem/einvoice:^1.0`.
 
 ### Validator
 
-- The severity levels of the official KoSIT XRechnung scenarios (`customLevel` in `scenarios.xml`, config 3.0.2) are now applied for standard XRechnung and XRechnung CVD, as KoSIT does, not only for XRechnung Extension (same tables as the W System engine 0.3.157.1). The official CVD samples (BR-CL-13) and unit codes outside the BR-CL-23 list in standard XRechnung are now accepted with a warning.
+- The severity levels of the official KoSIT XRechnung scenarios (`customLevel` in `scenarios.xml`, config 3.0.2) are now applied for standard XRechnung and XRechnung CVD, as KoSIT does, not only for XRechnung Extension (same tables as the W System engine 0.3.156.4). The official CVD samples (BR-CL-13) and unit codes outside the BR-CL-23 list in standard XRechnung are now accepted with a warning.
 - **Customer-visible, stricter (matches KoSIT):** in standard XRechnung, CII-SR-452, CII-SR-453, CII-SR-454, CII-SR-465, CII-SR-466 and (UBL invoices) UBL-CR-646 now count as errors, so files that break them now fail. Example: Mustang's `XRECHNUNG_Einfach_fx.pdf` (two BT-41 elements, CII-SR-465), which the KoSIT validator rejects too.
 - Fix hint for CII-SR-465 (seller contact) and CII-SR-466 (buyer contact): in XRechnung, use either a person name or a department in the contact, not both.
 - Shared corpus synced from the W System validator (4 new fixtures; `XRECHNUNG_Einfach_fx.pdf` moved to `invalid/`), golden results regenerated from the W System engine.

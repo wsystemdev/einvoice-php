@@ -70,7 +70,7 @@ final class Issues
 
     /**
      * Severity overrides of KoSIT's standard "EN16931 XRechnung" scenarios (scenarios.xml customLevel, config 3.0.2 / 2026-08-31),
-     * per document type. Same table as XRECHNUNG_STD_LEVELS in the W System engine (vatcheck/einvoice.py, 0.3.157.1).
+     * per document type. Same table as XRECHNUNG_STD_LEVELS in the W System engine (vatcheck/einvoice.py, 0.3.156.4).
      */
     public const XRECHNUNG_STD_LEVELS = [
         'ubl_inv' => ['BR-CL-23' => 'warning', 'BR-CL-21' => 'warning', 'UBL-CR-646' => 'error'],

@@ -17,6 +17,35 @@ jobs:
       - run: composer validate --strict
       - run: composer install --no-interaction --no-progress
       - run: vendor/bin/phpunit
+  prefer-lowest:
+    # Lowest allowed dependency versions (setasign/fpdf 1.8.2): full suite plus a fresh-project install that creates every format.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: {php-version: '8.1', extensions: 'dom, libxml, mbstring, zlib', coverage: none}
+      - run: composer update --prefer-lowest --no-interaction --no-progress
+      - run: composer show setasign/fpdf | grep '^versions' | grep -q '1\.8\.2'
+      - run: vendor/bin/phpunit
+      - run: tools/ci/install-smoke.sh .
+  no-gd:
+    # Stock php:8.4-cli image (no ext-gd), as a user gets it: Composer resolves setasign/fpdf 1.8.2 (1.8.3+ require ext-gd).
+    # unzip and git are installed only so Composer can unpack/clone packages; ext-gd is not.
+    runs-on: ubuntu-latest
+    container: php:8.4-cli
+    steps:
+      - run: apt-get update -qq && apt-get install -y -qq unzip git >/dev/null
+      - uses: actions/checkout@v4
+      - name: Install Composer
+        run: |
+          curl -sfL -o /usr/local/bin/composer https://getcomposer.org/download/latest-stable/composer.phar
+          chmod +x /usr/local/bin/composer
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - run: "! php -m | grep -qi '^gd$'"
+      - run: composer update --no-interaction --no-progress
+      - run: composer show setasign/fpdf | grep '^versions' | grep -q '1\.8\.2'
+      - run: vendor/bin/phpunit
+      - run: tools/ci/install-smoke.sh .
   official-validators:
     # Every fixture the PHP generator produces is checked by independent official tools:
     # KoSIT validator (XRechnung 3.0.2 config bundled in this repo), veraPDF (PDF/A-3b) and Mustang (ZUGFeRD/Factur-X).

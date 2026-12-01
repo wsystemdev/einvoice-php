@@ -6,13 +6,17 @@ Create and check XRechnung 3.0 (UBL and CII), EN 16931 UBL/CII and ZUGFeRD / Fac
 
 ## Install
 
-PHP 8.1 or newer:
+PHP 8.1 or newer with the `dom`, `libxml`, `mbstring` and `zlib` extensions:
 
 ```bash
 composer require wsystem/einvoice:^1.0
 ```
 
+`ext-gd` is optional. PDF output uses `setasign/fpdf`: with `ext-gd` installed Composer picks fpdf 1.9 (1.8.3 and newer require `ext-gd`), without it fpdf 1.8.2. Both work for every format, including `zugferd` and `factur-x`, and both are tested in CI (including a stock `php:8.4-cli` image without `ext-gd`).
+
 ```php
+require 'vendor/autoload.php';
+
 use WSystem\EInvoice\EInvoice;
 
 $r = (new EInvoice())->create([
@@ -36,11 +40,13 @@ For `zugferd`, `factur-x` and `zugferd-xrechnung`, `$r['pdf']` holds a PDF/A-3b 
 
 ```bash
 vendor/bin/wsystem-einvoice --version
-vendor/bin/wsystem-einvoice create examples/invoice.json invoice.xml
-vendor/bin/wsystem-einvoice create --format zugferd examples/invoice.json invoice.pdf
+vendor/bin/wsystem-einvoice create vendor/wsystem/einvoice/examples/invoice.json invoice.xml
+vendor/bin/wsystem-einvoice create --format zugferd vendor/wsystem/einvoice/examples/invoice.json invoice.pdf
 vendor/bin/wsystem-einvoice validate invoice.xml
 vendor/bin/wsystem-einvoice parse invoice.xml
 ```
+
+`vendor/wsystem/einvoice/examples/invoice.json` is the sample invoice shipped with the package; copy it as a starting point for your own data.
 
 On the default install, `validate` prints a line like:
 
@@ -56,7 +62,7 @@ With the SaxonC-HE extension loaded, that becomes `valid [saxonc] … official K
 |---|---|---|---|---|
 | `php-core` (default) | nothing to install | yes | pre-check only: a pure-PHP engine runs the bundled official rule files; it is not the official engine | `engine: "php-core"`, `conformance: "pre-check"`, `checked.EN16931: "core-subset"` |
 | `saxonc` | optional SaxonC-HE PHP extension (`ext-saxonc`), auto-detected | yes | official KoSIT/CEN schematron (bundled, unmodified) | `engine: "saxonc"`, `conformance: "official"` |
-| `remote` | `HttpValidator` (opt-in; the file is sent to the W System validator or API) | yes | official | `engine: "remote"`, `conformance: "official"` |
+| `remote` | `HttpValidator` (opt-in; the file is sent to the W System validator or API) | yes | as reported by the remote service: official when it ran the EN 16931 rules | `engine: "remote"`, `conformance: "official"` when the remote result has `checked.EN16931: true`, otherwise `"pre-check"` |
 
 Out of the box, validation runs XML Schema validation and a pure-PHP pre-check (`php-core`) of the EN 16931 and XRechnung rules. A valid result in this mode is a pre-check, not a conformance check. For the complete official rule sets, install the optional SaxonC-HE extension (`ext-saxonc`) or point the validator at the W System validator or API (`remote`). Peppol BIS 3 rules are not included.
 

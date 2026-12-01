@@ -35,8 +35,11 @@ class PdfA3 extends \FPDF
         parent::__construct('P', 'mm', 'A4');
         $this->time = $time ?? time();
         $this->SetCompression(true);
-        $this->AddFont('WS', '', 'Vera.json', self::fontDir());
-        $this->AddFont('WS', 'B', 'VeraBd.json', self::fontDir());
+        // Set the font directory instead of passing AddFont's $dir argument, which setasign/fpdf 1.8.2 does not have.
+        // 1.8.2 is what Composer installs when ext-gd is missing (1.8.3+ require ext-gd).
+        $this->fontpath = self::fontDir() . '/';
+        $this->AddFont('WS', '', 'Vera.json');
+        $this->AddFont('WS', 'B', 'VeraBd.json');
         $this->SetCreator(self::PRODUCER, true);
         $this->metadata['Producer'] = self::PRODUCER;
     }
@@ -46,6 +49,41 @@ class PdfA3 extends \FPDF
         if ($this->footer) {
             ($this->footer)($this);
         }
+    }
+
+    /**
+     * Load the bundled JSON font definitions on every supported FPDF version. FPDF 1.9 reads JSON itself; 1.8.x
+     * include()s the file as PHP (1.8.2 passes a bare file name relative to the font directory, 1.8.3+ a full path).
+     * Same result as FPDF 1.9's _loadjsonfont().
+     *
+     * @param string $path
+     * @return array<string, mixed>
+     */
+    protected function _loadfont($path)
+    {
+        if (strpos($path, '/') === false && strpos($path, '\\') === false) {
+            $path = $this->fontpath . $path;
+        }
+        $json = @file_get_contents($path);
+        if ($json === false) {
+            $this->Error('Could not load font definition file: ' . $path);
+        }
+        $info = json_decode($json, true);
+        if (!is_array($info) || !isset($info['name'], $info['cw'])) {
+            $this->Error('Invalid font definition file: ' . $path);
+        }
+        $cw = [];
+        foreach ($info['cw'] as $c => $w) {
+            $cw[chr((int) $c)] = $w;
+        }
+        $info['cw'] = $cw;
+        if (isset($info['enc'])) {
+            $info['enc'] = strtolower($info['enc']);
+        }
+        if (!isset($info['subsetted'])) {
+            $info['subsetted'] = false;
+        }
+        return $info;
     }
 
     public static function fontDir(): string

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b76d6676ff97e7ee85eced0433fed599",
+    "content-hash": "82c135d46d98226789607ae29c5c44cb",
     "packages": [
         {
             "name": "setasign/fpdf",

@@ -35,7 +35,7 @@
         "ext-libxml": "*",
         "ext-mbstring": "*",
         "ext-zlib": "*",
-        "setasign/fpdf": "^1.8"
+        "setasign/fpdf": "^1.8.2"
     },
     "require-dev": {
         "phpunit/phpunit": "^10.5 || ^11.0"
@@ -65,7 +65,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.9.x-dev"
+            "dev-main": "1.0.x-dev"
         }
     }
 }
