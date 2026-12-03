@@ -1,5 +1,7 @@
 # wsystem/einvoice: EU e-invoices in PHP, offline
 
+[![Packagist](https://img.shields.io/packagist/v/wsystem/einvoice)](https://packagist.org/packages/wsystem/einvoice)
+
 Create and check XRechnung 3.0 (UBL and CII), EN 16931 UBL/CII and ZUGFeRD / Factur-X PDF/A-3 invoices inside your own PHP application. No API key, no network.
 
 > **Status: stable (1.0).** Semantic versioning from 1.0.0 on; see CHANGELOG.md.
